@@ -6,11 +6,11 @@ queue_rules:
     queue_conditions:
       - "#approved-reviews-by>=1"
       - -label~=(do-not-merge)
-      - check-success=build
-      - check-success=package-js
-      - check-success=package-java
-      - check-success=package-python
-      - check-success=package-dotnet
+      - status-success=build
+      - status-success=package-js
+      - status-success=package-java
+      - status-success=package-python
+      - status-success=package-dotnet
     merge_method: merge
     commit_message_format:
       title: pr-title
@@ -23,11 +23,11 @@ pull_request_rules:
     conditions:
       - "#approved-reviews-by>=1"
       - -label~=(do-not-merge)
-      - check-success=build
-      - check-success=package-js
-      - check-success=package-java
-      - check-success=package-python
-      - check-success=package-dotnet
+      - status-success=build
+      - status-success=package-js
+      - status-success=package-java
+      - status-success=package-python
+      - status-success=package-dotnet
   - name: Recreate conflicting dependabot pull requests
     conditions:
       - author=dependabot[bot]
